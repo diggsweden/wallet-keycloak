@@ -5,6 +5,18 @@
 # Artifacts Configuration for wallet-keycloak
 # Defines container image publishing for Keycloak with ABCA extension
 
+# The container image is signed keyless with Sigstore and carries SBOM and
+# SLSA provenance attestations. The release files keep their OpenPGP .asc
+# signatures, made with the key in RELEASE_GPG_PRIVATE_KEY.
+sign:
+  method: sigstore
+  files-method: gpg
+
+# The release commit and the final tag are signed with the GPG key in
+# RELEASE_GPG_PRIVATE_KEY, as before.
+git-signing:
+  method: gpg
+
 artifacts:
   - name: wallet-keycloak
     project-type: npm
@@ -19,4 +31,3 @@ containers:
     container-file: Containerfile
     context: .
     platforms: linux/amd64,linux/arm64
-    registry: ghcr.io
