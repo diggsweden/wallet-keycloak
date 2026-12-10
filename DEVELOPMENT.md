@@ -133,6 +133,7 @@ Configurations support environment variable substitution with fallback defaults:
    ```
 
 2. Make your changes and run `just lint-fix`.
+
 3. Ensure all checks pass:
 
    ```bash
