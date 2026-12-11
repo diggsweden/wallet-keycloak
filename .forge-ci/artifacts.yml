@@ -23,7 +23,7 @@ artifacts:
     working-directory: .
     build-type: application
     config:
-      node-version: 24
+      node-version: 26
 
 containers:
   - name: wallet-keycloak
